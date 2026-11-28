@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محطات من دروس الهجرة إلى القرآن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، وقور، مريح للقراءة كدفتر فوائد طالب علم
+   IDEA: سكة سفر بمحطات؛ كل لقاء محطة يُنزل فيها فيُؤخذ زادها
+   PICTURE: سكة المحطات أعلى الصفحة، المحطة الحالية مضيئة والقادمة منقطة
+   COLOUR and TYPE: أخضر مصحفي عميق مع ذهبي هادئ على أبيض؛ نسخ واضح للمتن وأميري للآيات
+   LAYOUT: رأس ملون عريض، سكة المحطات، ثم خلاصة اللقاء وأبواب الفوائد في عمود قراءة واحد */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1716);--ink:light-dark(#1d2524,#e9efed);--soft:light-dark(#5b6866,#a8b6b3);
+--deep:#0e4d45;--deep2:light-dark(#0a3a34,#0a2d29);--gold:light-dark(#a87a1f,#d9b25c);
+--card:light-dark(#f6f8f7,#14211f);--line:light-dark(#e1e7e5,#24332f);--ayah:light-dark(#0e4d45,#9fd6c9);--tint:light-dark(#fbf5e8,#1d1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Noto Naskh Arabic","Amiri",serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--deep);color:#fff;padding-bottom:0}
+header h1{font:700 clamp(30px,5.5vw,46px)/1.25 "Noto Naskh Arabic",serif;margin:0 0 6px;text-wrap:balance}
+header .by{margin:0;font-size:18px;color:#e8d6a6}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 2px 30px;margin-top:8px;position:relative}
+.rail::before{content:"";position:absolute;inset-inline:0;top:52px;border-top:2px dashed rgba(255,255,255,.35)}
+.st{flex:0 0 auto;scroll-snap-align:start;position:relative;background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:center;width:118px;padding:0;min-height:44px}
+.st .dot{display:grid;place-items:center;margin:0 auto 8px;width:46px;height:46px;border-radius:50%;background:var(--deep2);border:2px solid rgba(255,255,255,.5);font-weight:700;font-size:18px;position:relative}
+.st .nm{display:block;font-size:15px;line-height:1.5}
+.st .sub{display:block;font-size:13px;color:#cfe3de;line-height:1.5}
+.st[aria-current=true] .dot{background:#e8c46a;border-color:#fff3cf;color:#173a35;box-shadow:0 0 0 6px rgba(232,196,106,.22)}
+.st.soon{opacity:.55;cursor:default}
+.st.soon .dot{border-style:dashed;background:transparent}
+.st:focus-visible{outline:2px solid #e8c46a;outline-offset:4px;border-radius:10px}
+.lead{background:var(--tint);border-bottom:1px solid var(--line)}
+.lead .tag{font-size:14px;color:var(--gold);font-weight:700;margin:0}
+.lead h2{font:700 clamp(26px,4.2vw,36px)/1.35 "Noto Naskh Arabic",serif;margin:4px 0 14px;text-wrap:balance}
+.lead ol{margin:0;padding-inline-start:1.3em}
+.lead li{margin:4px 0}
+.lead li::marker{color:var(--gold);font-weight:700}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.toc a{font-size:14px;color:var(--ink);text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:36px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--gold);outline:none}
+section.sec{padding-block:26px;border-bottom:1px solid var(--line)}
+section.sec:last-child{border-bottom:0}
+.sec h3{font:700 24px/1.5 "Noto Naskh Arabic",serif;margin:0 0 12px;display:flex;gap:12px;align-items:baseline}
+.sec h3 b{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;font-size:16px}
+.fa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0;position:relative}
+.fa p{margin:0}
+.ay{display:block;font:400 21px/2 "Amiri",serif;color:var(--ayah);margin-top:8px}
+.ay small{font:13px "Noto Naskh Arabic",serif;color:var(--soft);margin-inline-start:6px;white-space:nowrap}
+.player{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.player span{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+.player audio{width:100%;height:44px}
+.fin{display:flex;justify-content:center;margin:22px 0 4px}
+.fin button{font:600 18px "Noto Naskh Arabic",serif;background:var(--gold);color:#fff;border:0;border-radius:999px;padding:12px 34px;min-height:50px;cursor:pointer;transition:transform .2s}
+.fin button:hover{transform:translateY(-1px)}.fin button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.fin button.on{background:var(--deep)}
+.st .dot i{position:absolute;bottom:-4px;inset-inline-start:-4px;width:20px;height:20px;border-radius:50%;background:#e8c46a;color:#173a35;font-style:normal;font-size:12px;display:grid;place-items:center;border:2px solid var(--deep)}
+.sum{background:var(--deep);color:#fff;border-radius:18px;padding:22px 24px;margin:26px 0 6px}
+.sum h3{color:#e8d6a6;margin:0 0 8px;font-size:22px}
+.sum ul{margin:0;padding-inline-start:1.2em}
+.sum li{margin:6px 0}
+.next{text-align:center;color:var(--soft);font-size:15px;padding:18px 0 6px}
+footer{border-top:1px solid var(--line);text-align:center;padding:26px 16px 34px;color:var(--soft)}
+footer .note{max-width:620px;margin:0 auto 12px;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:15px;color:var(--ink)}
+footer .cr{font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none}
+footer .cr svg{width:12px;height:12px;fill:currentColor}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--deep);color:#fff;padding:8px 18px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media(max-width:600px){body{font-size:16px}.ay{font-size:19px}.sec h3{font-size:21px}.fa{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>محطات من دروس الهجرة إلى القرآن</h1>
+    <p class="by">للشيخ فاضل الصقعبي</p>
+    <nav class="rail" id="rail" aria-label="محطات اللقاءات"></nav>
+  </div>
+</header>
+<main id="main"></main>
+<footer>
+  <p class="note">تنويه: الموقع شخصي، والفوائد اجتهادية لم يطّلع عليها الشيخ.</p>
+  <a class="cr" href="https://x.com/AishahAlbeheri" target="_blank" rel="noopener">تصميم
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L.1 1.2h7.6l5.2 6.9 6-6.9Zm-1.3 19.4h2L6.5 3.2H4.3l13.3 17.4Z"/></svg>
+    <span dir="ltr">@AishahAlbeheri</span></a>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+const A=(t,s)=>({t,s});
+const LESSONS=[
+{title:'سؤال الوجود وجواب القرآن',audio:'audio/liqaa1.mp3',
+ lead:['القرآن هو الجواب الأعظم عن سؤال الوجود: من أنا؟ ومن أين أتيت؟ وإلى أين أمضي؟ وماذا يجب عليّ؟','مقاصد القرآن ثلاثة: التعريف بالله، والحديث عن الإنسان، والحديث عن الوحي الواسطة بينهما.','الحياة فرصة ابتلاء واحدة، والمطلوب فيها أحسن العمل: أخلصه وأصوبه.','من باع نفسه لله لم يشترط عليه مقامًا ولا ظرفًا، وأخلص له العبادة والاستعانة.'],
+ secs:[
+ {h:'سؤال الوجود',f:[
+  {p:'من أعظم ما يواجه الإنسان سؤال الوجود: من أنا؟ ومن أين أتيت؟ وإلى أين سأذهب؟ وماذا يجب عليّ أن أفعل؟ ويسأله كل أحد، أيًّا كان لونه وجنسه ووضعه.'},
+  {p:'من لم يجد جواب هذا السؤال لم يجد الاستقرار في حياته؛ وقد جاء الإسلام بالقرآن ليقدّم أعظم جواب عنه، وفي هذا الجواب برهان حيّ متجدد على صدق مصدر القرآن.'}]},
+ {h:'بداية بعد عدم ونهاية بموت',f:[
+  {p:'وُجد الإنسان بعد عدم سابق، ولم يكن قبل ذلك شيئًا يُذكر.',a:[A('هَلْ أَتَىٰ عَلَى الْإِنسَانِ حِينٌ مِّنَ الدَّهْرِ لَمْ يَكُن شَيْئًا مَّذْكُورًا','الإنسان: ١')]},
+  {p:'الموت يأتي مرة واحدة، فلا رجعة بعده لاستدراك ما فات.',a:[A('حَتَّىٰ إِذَا جَاءَ أَحَدَهُمُ الْمَوْتُ قَالَ رَبِّ ارْجِعُونِ ۝ لَعَلِّي أَعْمَلُ صَالِحًا فِيمَا تَرَكْتُ ۚ كَلَّا','المؤمنون: ٩٩–١٠٠')]},
+  {p:'يموت الإنسان وحده، ويترك كل ما توهّم أنه امتلكه.',a:[A('وَلَقَدْ جِئْتُمُونَا فُرَادَىٰ كَمَا خَلَقْنَاكُمْ أَوَّلَ مَرَّةٍ وَتَرَكْتُم مَّا خَوَّلْنَاكُمْ وَرَاءَ ظُهُورِكُمْ','الأنعام: ٩٤')]},
+  {p:'الموت حتمي لا مفرّ منه، ويأتي في وقت ومكان لا يعلمهما أحد.',a:[A('كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ','آل عمران: ١٨٥'),A('وَمَا تَدْرِي نَفْسٌ بِأَيِّ أَرْضٍ تَمُوتُ','لقمان: ٣٤')]}]},
+ {h:'مقاصد القرآن الثلاثة',f:[
+  {p:'مقاصد القرآن ثلاثة: التعريف بالله الإله الخالق، والحديث عن الإنسان، والحديث عن الوحي الواسطة بين الله والإنسان. وقد اجتمعت في آية واحدة: «بشر مثلكم» حديث عن الإنسان، و«يوحى إليّ» حديث عن الوحي، و«إلهكم إله واحد» تعريف بالله.',a:[A('قُلْ إِنَّمَا أَنَا بَشَرٌ مِّثْلُكُمْ يُوحَىٰ إِلَيَّ أَنَّمَا إِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ','الكهف: ١١٠'),A('فَاسْتَقِيمُوا إِلَيْهِ وَاسْتَغْفِرُوهُ','فصلت: ٦')]},
+  {p:'أوحى الله إلى إنسان اصطفاه على الناس ليبيّن لهم حقيقة شأنهم، ومنهج إعدادهم للقاء الله بعد الموت.'}]},
+ {h:'لماذا خُلقنا؟',f:[
+  {p:'كل واحد منا مخلوق لحكمة؛ «اعملوا فكلٌّ ميسّر لما خُلق له».'},
+  {p:'أعلن الله أنه وحده المحيي المميت وإليه المصير، وجاء بضمير العظمة «إنّا نحن».',a:[A('إِنَّا نَحْنُ نُحْيِي وَنُمِيتُ وَإِلَيْنَا الْمَصِيرُ','ق: ٤٣')]},
+  {p:'الحياة فرصة اختبار، والمطلوب فيها أحسن العمل لا أكثره؛ وأحسنه أخلصه وأصوبه.',a:[A('الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا','الملك: ٢')]}]},
+ {h:'الله وحده الخالق',f:[
+  {p:'أعلن الله أنه وحده خالق الناس، وخلقُ الإنسان مستحيل على العقل والقدرات البشرية المحدودة.',a:[A('نَحْنُ خَلَقْنَاكُمْ فَلَوْلَا تُصَدِّقُونَ','الواقعة: ٥٧')]},
+  {p:'أكّد ذلك بالدليل البرهاني: لا يمكن أن يكون لخلق الإنسان سبب غير قدرة الخلّاق العليم.',a:[A('أَمْ خُلِقُوا مِنْ غَيْرِ شَيْءٍ أَمْ هُمُ الْخَالِقُونَ','الطور: ٣٥')]},
+  {p:'إبراهيم عليه السلام، إمام الملّة، بيّن أن من شأن الله الخلق والهداية والإحياء والإماتة، وواجه بها الجاحد.',a:[A('الَّذِي خَلَقَنِي فَهُوَ يَهْدِينِ','الشعراء: ٧٨'),A('وَالَّذِي يُمِيتُنِي ثُمَّ يُحْيِينِ','الشعراء: ٨١'),A('إِذْ قَالَ إِبْرَاهِيمُ رَبِّيَ الَّذِي يُحْيِي وَيُمِيتُ','البقرة: ٢٥٨')]}]},
+ {h:'أطوار الإنسان: من ضعف إلى ضعف',f:[
+  {p:'خلق الله الإنسان من عدم واستودعه المواهب.',a:[A('فَجَعَلْنَاهُ سَمِيعًا بَصِيرًا','الإنسان: ٢')]},
+  {p:'الإنسان مقهور في هذه الحياة، يتنقّل في أطوار: يبدأ بالعجز وينتهي بالعجز.',a:[A('مَّا لَكُمْ لَا تَرْجُونَ لِلَّهِ وَقَارًا ۝ وَقَدْ خَلَقَكُمْ أَطْوَارًا','نوح: ١٣–١٤'),A('اللَّهُ الَّذِي خَلَقَكُم مِّن ضَعْفٍ ثُمَّ جَعَلَ مِن بَعْدِ ضَعْفٍ قُوَّةً ثُمَّ جَعَلَ مِن بَعْدِ قُوَّةٍ ضَعْفًا وَشَيْبَةً','الروم: ٥٤')]},
+  {p:'ويبدأ بالجهل وقد ينتهي بالجهل.',a:[A('وَاللَّهُ أَخْرَجَكُم مِّن بُطُونِ أُمَّهَاتِكُمْ لَا تَعْلَمُونَ شَيْئًا','النحل: ٧٨'),A('وَمِنكُم مَّن يُرَدُّ إِلَىٰ أَرْذَلِ الْعُمُرِ لِكَيْلَا يَعْلَمَ مِن بَعْدِ عِلْمٍ شَيْئًا','الحج: ٥')]},
+  {p:'لفرصة الابتلاء موعد تنتهي عنده حتمًا، ثم يقع الحساب والجزاء.',a:[A('كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ ۗ وَنَبْلُوكُم بِالشَّرِّ وَالْخَيْرِ فِتْنَةً ۖ وَإِلَيْنَا تُرْجَعُونَ','الأنبياء: ٣٥')]}]},
+ {h:'الصفقة مع الله',f:[
+  {p:'ما دام الله خلق للإنسان الموت والحياة، فالواجب جعل الحياة والممات في سبيله.',a:[A('قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ','الأنعام: ١٦٢')]},
+  {p:'من وهب نفسه لله فقد باعها له، والمالك يتصرّف في ملكه كيف يشاء؛ فلا اشتراط على الله في مقام ولا وضع ولا ظروف، وهذا مقتضى الصدق في عقد الصفقة معه.',a:[A('إِنَّ اللَّهَ اشْتَرَىٰ مِنَ الْمُؤْمِنِينَ أَنفُسَهُمْ وَأَمْوَالَهُم بِأَنَّ لَهُمُ الْجَنَّةَ … فَاسْتَبْشِرُوا بِبَيْعِكُمُ الَّذِي بَايَعْتُم بِهِ ۚ وَذَٰلِكَ هُوَ الْفَوْزُ الْعَظِيمُ','التوبة: ١١١')]}]},
+ {h:'ثمرات هذا الجواب',f:[
+  {p:'إخلاص العبادة والخضوع لله، لأن واقع خلقنا يدل على فقرنا التام إليه.',a:[A('إِيَّاكَ نَعْبُدُ','الفاتحة: ٥'),A('يَا أَيُّهَا النَّاسُ أَنتُمُ الْفُقَرَاءُ إِلَى اللَّهِ','فاطر: ١٥')]},
+  {p:'التواضع؛ فواقع ضعفنا يوجبه علينا.'},
+  {p:'إخلاص الاستعانة والاعتصام بالله، وطلب المدد منه والاعتماد عليه وحده؛ وقد أمر الله بالعبادة والاستعانة معًا.',a:[A('وَإِيَّاكَ نَسْتَعِينُ','الفاتحة: ٥'),A('فَاعْبُدْهُ وَتَوَكَّلْ عَلَيْهِ','هود: ١٢٣')]},
+  {p:'الاستعداد للقاء الله بعد هذه الحياة، وعدم الاغترار بالدنيا.',a:[A('يَا أَيُّهَا النَّاسُ إِنَّ وَعْدَ اللَّهِ حَقٌّ ۖ فَلَا تَغُرَّنَّكُمُ الْحَيَاةُ الدُّنْيَا ۖ وَلَا يَغُرَّنَّكُم بِاللَّهِ الْغَرُورُ','فاطر: ٥')]}]},
+ {h:'من نتوجّه إليه؟',f:[
+  {p:'نتوجّه إلى رب العالمين، الفاعل المطلق في الكون، مشيئته مطلقة في تدبير الكائنات.',a:[A('إِنَّ اللَّهَ يَفْعَلُ مَا يَشَاءُ','الحج: ١٨')]},
+  {p:'قدرته تامة على كل شيء، وعلمه محيط بكل ما يكون.',a:[A('إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ','البقرة: ٢٠'),A('وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ','البقرة: ٢٩')]},
+  {p:'إله حيّ حاضر شهيد، قريب يسمع الداعي، ودود يجيب الدعاء.',a:[A('هُوَ الْحَيُّ لَا إِلَٰهَ إِلَّا هُوَ فَادْعُوهُ مُخْلِصِينَ لَهُ الدِّينَ','غافر: ٦٥'),A('إِنَّ رَبِّي قَرِيبٌ مُّجِيبٌ','هود: ٦١')]}]}
+ ],
+ sum:['طرح سؤال الوجود على النفس، وأخذ جوابه من القرآن.','اغتنام فرصة الحياة الواحدة بعمل خالص صواب.','التواضع لله؛ لفقرنا إليه، وإفراده بالعبادة والاستعانة.','الرضا بتدبير الله بعد بيع النفس له، وترك الاشتراط عليه.']},
+{title:'الإنسان وأمانة الاستخلاف',audio:'audio/liqaa2.mp3',
+ lead:['لا تخرج آية في كتاب الله عن المقاصد الثلاثة: التعريف بالله، والتعريف بالوحي، والحديث عن الإنسان.','نتعرّف على الله في القرآن من ثلاثة محاور: ذاته، وصفاته، وأفعاله وآثار قدرته.','حمل الإنسان أمانة التكليف في نفسه وماله، وأُعطي لها ملكتين: العلم والإرادة.','الإنسان مسؤول في ثلاث دوائر: مع الخالق بالإخلاص، ومع الخلق بالعدل، ومع ما سُخّر له في الأرض بالإصلاح.'],
+ secs:[
+ {h:'تذكير بالمقاصد الثلاثة',f:[
+  {p:'جاء القرآن لمقاصد ثلاثة: التعريف بالله، والتعريف بقضية الإنسان، والوحي بين الله والإنسان. وقد جمعتها آية وردت في موضعين من كتاب الله.',a:[A('قُلْ إِنَّمَا أَنَا بَشَرٌ مِّثْلُكُمْ يُوحَىٰ إِلَيَّ أَنَّمَا إِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ','الكهف: ١١٠ · فصلت: ٦')]},
+  {p:'«إنما أنا بشر مثلكم» حديث عن الإنسان، و«يوحى إليّ» حديث عن الوحي، و«إلهكم إله واحد» حديث عن أعظم ما جاء الوحي به: التعريف بالله.'},
+  {p:'لا توجد قضية ولا آية في كتاب الله تخرج عن هذا التقسيم الثلاثي.'}]},
+ {h:'المقصد الأول: التعريف بالله',f:[
+  {p:'عرّف الله بنفسه العليّة من ثلاثة محاور: التعريف بذاته سبحانه، والتعريف بصفاته، والتذكير بأفعاله وآثار قدرته.'},
+  {p:'فنحن نتعرّف على الله في كتابه من هذه الثلاثية: ذات، أو صفات، أو أفعال؛ والوجود كله: الله وأفعاله. وللقرآن منهج في ذلك يأتي تفصيله لاحقًا.'}]},
+ {h:'المقصد الثاني: التعريف بالوحي',f:[
+  {p:'الوحي هو الواسطة بين الله والإنسان، ويعرّف به القرآن من حيثيتين: من حيث المُوحى به وهو القرآن، ومن حيث المُوحى إليه وهو النبي ﷺ.'}]},
+ {h:'المقصد الثالث: الحديث عن الإنسان',f:[
+  {p:'يعرّف القرآن بقضية الإنسان بأوسع دائرة: شأنه قبل الحياة، وحاضره، ومستقبله.'},
+  {p:'عن ماضيه: قصة الخلق وطبيعته، وقصة التكليف، والنماذج الاعتبارية في التاريخ التي لا يخلو إنسان من التشبّه بها.'},
+  {p:'عن حاضره: حقيقة الحياة في سبيل الله، وواجب الإسلام لله.'},
+  {p:'عن مستقبله: ما بعد الحياة من الموت، ثم البعث يوم القيامة واللقاء والحساب، ثم الجزاء.'}]},
+ {h:'أمانة الاستخلاف',f:[
+  {p:'عُرضت أمانة التكليف على السماوات والأرض والجبال فأبين حملها، فحملها الإنسان واستُخلف فيها.',a:[A('إِنَّا عَرَضْنَا الْأَمَانَةَ عَلَى السَّمَاوَاتِ وَالْأَرْضِ وَالْجِبَالِ فَأَبَيْنَ أَن يَحْمِلْنَهَا وَأَشْفَقْنَ مِنْهَا وَحَمَلَهَا الْإِنسَانُ ۖ إِنَّهُ كَانَ ظَلُومًا جَهُولًا','الأحزاب: ٧٢')]},
+  {p:'الخليفة: من يقوم بالنيابة عن غيره في عمل محدد عند موته أو عجزه.'},
+  {p:'للأمانة موضعان مهمان جدًا في كتاب الله، هما محطّ البلاء: الأنفس والأموال.',a:[A('لَتُبْلَوُنَّ فِي أَمْوَالِكُمْ وَأَنفُسِكُمْ','آل عمران: ١٨٦')]}]},
+ {h:'ملكات التكليف',f:[
+  {p:'أعطى الله الإنسان رحمةً به ملكتين للتكليف: العلم والإرادة.'},
+  {p:'«ظلومًا»: يقع الخلل في إرادته، فيعمل بخلاف ما يقتضيه علمه. و«جهولًا»: ينسى العلم.'}]},
+ {h:'نوعان من أحكام الله',f:[
+  {p:'أحكام الله التي تواجه الإنسان نوعان: أحكام دينية له قدرة فيها، وأحكام قدرية لا خيار له فيها.'},
+  {p:'«إياك نعبد» إشارة إلى الأحكام الدينية: وفيها تمحيض القصد لله. و«إياك نستعين» إشارة إلى الأحكام القدرية: وفيها الاستعانة بالله عليها، والتوكل عليه، والصبر.',a:[A('إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','الفاتحة: ٥')]}]},
+ {h:'دوائر المسؤولية',f:[
+  {p:'الإنسان مسؤول، وعناصر مسؤوليته أربعة: مواضع للاستخلاف، وملكات للتكليف، وأحكام إلهية دينية وقدرية تواجهه، ومراتب للمسؤولية يُسأل عنها يوم القيامة.'},
+  {p:'مع الخالق الذي لا نظير له: الإخلاص في طاعته، والصبر على مقاديره.'},
+  {p:'مع نُظرائه من الخلق: إقامة العدل بينهم.'},
+  {p:'مع ما سخّره الله له في الأرض: الإصلاح، والحفاظ على الموارد والممتلكات، والاستثمار فيما سُخّر له، وشكر النعمة.'}]},
+ {h:'القرآن دستور الحياة',f:[
+  {p:'هذا الكتاب العظيم أعظم دستور لنحظى بفنّ الحياة في سبيل الله، ونأخذ منه نظامًا يرتقي بالإنسان إلى أعلى مستوى من التفوق الحضاري والأداء الإنساني.'},
+  {p:'تنبيه من الشيخ: هذه الخلاصة مليئة بالأدلة من الكتاب والسنة، وإنما هي مفاهيم كبرى تُضبط أولًا، ثم تأتي شواهدها تفصيلًا مع الأيام.'}]}
+ ],
+ sum:['قراءة كل آية بسؤال: أهي تعريف بالله، أم بالوحي، أم بالإنسان؟','استحضار أن النفس والمال أمانة، وعليهما يقع البلاء.','العمل بالعلم وضبط الإرادة؛ فالخلل يأتي من نسيان العلم أو مخالفته.','في الأوامر: «إياك نعبد»، وفي الأقدار: «إياك نستعين».','الإخلاص مع الله، والعدل مع الناس، والإصلاح في الأرض وشكر النعمة.']}
+];
+const SOON=1;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem('hijra-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('hijra-done',JSON.stringify(done))}catch(e){}};
+const num=n=>n.toLocaleString('ar-SA');
+let cur=LESSONS.length-1;
+function rail(){
+  const live=LESSONS.map((L,i)=>`<button class="st" data-i="${i}" aria-current="${i===cur}"><span class="dot">${num(i+1)}${done["L"+i]?'<i aria-label="مكتمل">✓</i>':''}</span><span class="nm">اللقاء ${ORD[i]||num(i+1)}</span><span class="sub">${esc(L.title)}</span></button>`).join('');
+  const soon=Array.from({length:SOON},(_,k)=>{const i=LESSONS.length+k;return `<div class="st soon" aria-disabled="true"><span class="dot">${num(i+1)}</span><span class="nm">اللقاء ${ORD[i]||num(i+1)}</span><span class="sub">قريبًا</span></div>`}).join('');
+  $('#rail').innerHTML=live+soon;
+}
+function lesson(){
+  const L=LESSONS[cur];let k=0;
+  const secs=L.secs.map((s,si)=>`<section class="sec" id="s${cur}-${si}"><h3><b>${num(si+1)}</b>${esc(s.h)}</h3>${s.f.map(f=>{const id=`${cur}-${k++}`;return `<div class="fa" data-id="${id}"><p>${esc(f.p)}</p>${(f.a||[]).map(a=>`<span class="ay">﴿${esc(a.t)}﴾<small>[${esc(a.s)}]</small></span>`).join('')}</div>`}).join('')}</section>`).join('');
+  $('#main').innerHTML=`<div class="band lead"><div class="wrap"><p class="tag">المحطة ${num(cur+1)} · اللقاء ${ORD[cur]||num(cur+1)}</p><h2>${esc(L.title)}</h2><ol>${L.lead.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><nav class="toc" aria-label="أبواب اللقاء">${L.secs.map((s,si)=>`<a href="#s${cur}-${si}">${esc(s.h)}</a>`).join('')}</nav>${L.audio?`<div class="player"><span>الاستماع إلى اللقاء</span><audio controls preload="none" src="${esc(L.audio)}"></audio></div>`:''}</div></div><div class="band"><div class="wrap">${secs}<div class="sum"><h3>زاد المحطة</h3><ul>${L.sum.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="fin"><button id="fin" class="${done["L"+cur]?'on':''}">${done["L"+cur]?'تمّ إتمام اللقاء ✓':'إتمام اللقاء'}</button></div><p class="next">المحطة القادمة: اللقاء ${ORD[cur+1]||num(cur+2)} — قريبًا بإذن الله</p></div></div>`;
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1600)}
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('button.st');if(!b)return;cur=+b.dataset.i;rail();lesson();window.scrollTo({top:$('#main').offsetTop-10,behavior:'smooth'})});
+$('#main').addEventListener('click',e=>{
+  const b=e.target.closest('#fin');if(!b)return;
+  const k='L'+cur;done[k]=!done[k];if(!done[k])delete done[k];save();
+  b.classList.toggle('on',!!done[k]);b.textContent=done[k]?'تمّ إتمام اللقاء ✓':'إتمام اللقاء';
+  rail();if(done[k])toast('تمّ إتمام المحطة، بارك الله في الجهد');
+});
+rail();lesson();
+}
+</script>
+</body>
+</html>
